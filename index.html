@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>خطة تنفيذ تهجي السور إلى النبأ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#24385F; --teal:#457C8A; --peach:#D89478; --terra:#C05648;
+    --bg:#FAF5EF; --card:#FFFFFF; --ink:#1E2A3A; --muted:#5D6C7C;
+    --line:#E8DCCE; --line-soft:#F0E6DA; --chip:#F3EAE0;
+    --s1:#5B729E; --s2:#457C8A; --s3:#C05648; --s4:#D89478; --s5:#24385F;
+    --shadow:0 10px 30px rgba(36,56,95,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121922; --card:#1C2735; --ink:#EEF2F6; --muted:#A9B6C4;
+      --line:#2E3B4D; --line-soft:#263242; --chip:#243144;
+      --s1:#7E97BE; --s2:#5E97A5; --s3:#CE7263; --s4:#D89478; --s5:#8FA8CC;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    line-height:1.75; font-size:16px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .num{font-variant-numeric:tabular-nums; letter-spacing:.01em}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px 64px}
+  button,select,input{font:inherit}
+  button,select{min-height:40px}
+  :focus-visible{outline:3px solid var(--peach); outline-offset:2px; border-radius:6px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#F6EFE7;
+    background:linear-gradient(135deg,#1B2C4B 0%, var(--navy) 55%, #2E4A6B 100%);
+    border-radius:0 0 28px 28px; margin:0 -20px; padding:44px 20px 40px;
+  }
+  .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; pointer-events:none}
+  .hero::before{width:420px;height:420px; inset-inline-end:-140px; top:-190px;
+    background:radial-gradient(circle, rgba(216,148,120,.35), rgba(216,148,120,0) 68%)}
+  .hero::after{width:340px;height:340px; inset-inline-start:-120px; bottom:-200px;
+    background:radial-gradient(circle, rgba(69,124,138,.55), rgba(69,124,138,0) 68%)}
+  .hero-inner{position:relative; z-index:1; max-width:1180px; margin:0 auto}
+  .hero .pill{
+    display:inline-flex; align-items:center; gap:8px; padding:4px 14px; border-radius:999px;
+    background:rgba(216,148,120,.18); border:1px solid rgba(216,148,120,.55);
+    color:#F3CDB6; font-size:.88rem; font-weight:600;
+  }
+  .hero h1{margin:16px 0 10px; font-size:clamp(1.9rem,5vw,3rem); line-height:1.35; font-weight:700}
+  .hero h1 .accent{color:var(--peach)}
+  .hero p{margin:0; max-width:760px; color:#D8E1EC; font-size:1.05rem}
+  .hero .route{margin-top:18px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; color:#BFD0E0; font-size:.95rem}
+  .hero .route b{color:#fff; font-weight:600}
+  .hero .route .arr{color:var(--peach); font-weight:700}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px}
+  .stat{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:16px; padding:16px 18px; backdrop-filter:blur(4px)}
+  .stat .v{font-size:1.85rem; font-weight:700; line-height:1.3; color:#fff}
+  .stat .v small{font-size:1rem; font-weight:600; color:var(--peach)}
+  .stat .k{color:#BFD0E0; font-size:.92rem}
+  @media (max-width:760px){ .stats{grid-template-columns:repeat(2,1fr)} .hero{padding-top:34px} }
+
+  /* ---------- Sections ---------- */
+  section{margin-top:44px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .sec-head .bar{width:8px; height:26px; border-radius:4px; background:var(--terra); align-self:center; flex:none}
+  .sec-head h2{margin:0; font-size:1.5rem; font-weight:700; color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .sec-head h2{color:var(--ink)} }
+  .sec-head .sub{color:var(--muted); font-size:.95rem}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+
+  /* ---------- Gantt ---------- */
+  .gantt-card{padding:22px 22px 16px; margin-top:16px}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:18px; font-size:.92rem}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .legend i{width:22px; height:12px; border-radius:6px; display:inline-block; flex:none}
+  .legend .today-key i{width:3px; height:16px; border-radius:2px; background:#D33A2C}
+  .legend .wknd-key i{width:3px; height:16px; border-radius:2px; background:var(--muted); opacity:.55}
+  .gantt{--label-w:212px; --gap:14px; position:relative; padding-top:30px}
+  .g-months{display:grid; grid-template-columns:var(--label-w) 1fr; gap:var(--gap); margin-bottom:8px}
+  .g-months .track{display:flex; border-bottom:2px solid var(--line); padding-bottom:5px}
+  .g-months .m{text-align:center; font-size:.88rem; font-weight:600; color:var(--muted);
+    border-inline-start:1px solid var(--line-soft); overflow:hidden; white-space:nowrap}
+  .g-months .m:first-child{border-inline-start:none}
+  .g-row{display:grid; grid-template-columns:var(--label-w) 1fr; gap:var(--gap); align-items:center;
+    padding:5px 0; border-bottom:1px dashed var(--line-soft)}
+  .g-row:last-child{border-bottom:none}
+  .g-label .name{font-weight:700; color:var(--navy); line-height:1.5}
+  @media (prefers-color-scheme: dark){ .g-label .name{color:var(--ink)} }
+  .g-label .meta{font-size:.8rem; color:var(--muted); line-height:1.5}
+  .g-track{position:relative; height:28px; border-radius:8px;
+    background-image:linear-gradient(to left, var(--line-soft) 1px, transparent 1px);
+    background-size:calc(100%/114) 100%;}
+  .g-bar{position:absolute; top:4px; height:20px; display:flex; border-radius:999px;
+    box-shadow:0 2px 6px rgba(36,56,95,.18)}
+  .g-seg{position:relative; overflow:hidden; min-width:0;
+    border-inline-end:2px solid var(--card); display:flex; align-items:center; justify-content:center;
+    color:rgba(255,255,255,.92); font-size:.68rem; font-weight:700; line-height:1}
+  .g-seg:last-child{border-inline-end:none}
+  .g-seg:first-child{border-start-start-radius:999px; border-end-start-radius:999px}
+  .g-seg:last-child{border-start-end-radius:999px; border-end-end-radius:999px}
+  .g-seg .done-fill{position:absolute; inset-block:0; inset-inline-start:0;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.62) 0 5px, rgba(255,255,255,.38) 5px 10px);
+    transition:width .35s ease}
+  .g-seg .cnt{position:relative; z-index:1; text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .g-wknd{position:absolute; top:0; bottom:0; width:2px; background:var(--muted); opacity:.28; pointer-events:none}
+  .g-today{position:absolute; top:26px; bottom:0; width:3px; margin-inline-start:-1px; background:#D33A2C;
+    border-radius:2px; z-index:3; pointer-events:none;
+    inset-inline-start:calc(var(--label-w) + var(--gap) + (100% - var(--label-w) - var(--gap)) * var(--today-pos,0))}
+  .g-today .tag{position:absolute; top:-24px; inset-inline-start:50%; transform:translateX(50%);
+    background:#D33A2C; color:#fff; font-size:.72rem; font-weight:700; line-height:1.5;
+    padding:1px 9px; border-radius:999px; white-space:nowrap}
+  .g-axis{display:grid; grid-template-columns:var(--label-w) 1fr; gap:var(--gap); margin-top:8px}
+  .g-axis .ends{display:flex; justify-content:space-between; color:var(--muted); font-size:.82rem}
+  .g-note{color:var(--muted); font-size:.88rem; margin:12px 0 2px}
+  @media (max-width:680px){
+    .gantt{--label-w:0px; --gap:0px}
+    .g-months{grid-template-columns:1fr}
+    .g-months .m{font-size:.74rem}
+    .g-row{grid-template-columns:1fr; gap:2px; padding:8px 0}
+    .g-label{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+    .g-axis{grid-template-columns:1fr}
+    .gantt-card{padding:18px 14px 12px}
+  }
+
+  /* ---------- Stage cards ---------- */
+  .stages{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:16px}
+  @media (max-width:1020px){ .stages{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:680px){ .stages{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .stages{grid-template-columns:1fr} }
+  .stage{padding:18px; display:flex; flex-direction:column; gap:8px}
+  .stage .top{display:flex; align-items:center; gap:10px}
+  .stage .no{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-weight:700;font-size:1rem}
+  .stage h3{margin:0;font-size:1.05rem;line-height:1.55}
+  .stage p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+  .stage .done{border-top:1px dashed var(--line); padding-top:10px; font-size:.9rem}
+  .stage .done b{color:var(--terra)}
+
+  /* ---------- Day strip ---------- */
+  .day-card{padding:22px; margin-top:16px}
+  .day-strip{display:flex; border-radius:14px; overflow:hidden; border:1px solid var(--line)}
+  .day-seg{padding:14px 12px; color:#fff; min-width:112px; position:relative}
+  .day-seg .t{font-weight:700; font-size:.92rem; white-space:nowrap}
+  .day-seg .d{font-size:.88rem; opacity:.94; line-height:1.6}
+  .day-seg.light{color:#4A2E22}
+  .day-note{color:var(--muted); font-size:.92rem; margin:12px 0 0}
+  @media (max-width:760px){
+    .day-strip{flex-direction:column}
+    .day-seg{display:flex; gap:14px; align-items:baseline; min-width:0}
+    .day-seg .t{flex:none; min-width:118px}
+  }
+
+  /* ---------- Sessions ---------- */
+  .progress-card{padding:20px 22px; margin-top:16px}
+  .progress-top{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px}
+  .progress-top .big{font-size:1.35rem; font-weight:700; color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .progress-top .big{color:var(--ink)} }
+  .progress-top .hint{color:var(--muted); font-size:.9rem}
+  .pbar{height:14px; background:var(--chip); border-radius:999px; overflow:hidden; margin-top:12px}
+  .pbar > div{height:100%; width:0; border-radius:999px;
+    background:linear-gradient(to left, var(--teal), var(--navy)); transition:width .4s ease}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
+  .controls select{padding:8px 12px; border:1px solid var(--line); border-radius:10px;
+    background:var(--card); color:var(--ink); min-height:42px}
+  .controls .chk{display:inline-flex; align-items:center; gap:8px; padding:8px 12px;
+    border:1px solid var(--line); border-radius:10px; cursor:pointer; min-height:42px}
+  .controls .chk input{width:20px;height:20px;accent-color:var(--teal);margin:0}
+  .btn{padding:8px 16px; border-radius:10px; border:1px solid var(--navy);
+    background:var(--navy); color:#fff; font-weight:600; cursor:pointer; min-height:42px}
+  .btn.ghost{background:transparent; color:var(--navy); border-color:var(--line)}
+  @media (prefers-color-scheme: dark){ .btn.ghost{color:var(--ink)} }
+  .btn.danger-confirm{background:var(--terra); border-color:var(--terra); color:#fff}
+  .controls .spacer{flex:1}
+
+  .group{margin-top:18px; overflow:hidden}
+  .group-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px;
+    padding:14px 20px; background:linear-gradient(to left, rgba(69,124,138,.12), rgba(216,148,120,.10));
+    border-bottom:1px solid var(--line)}
+  .group-head h3{margin:0; font-size:1.15rem; color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .group-head h3{color:var(--ink)} }
+  .group-head .meta{color:var(--muted); font-size:.9rem}
+  .group-head .gprog{margin-inline-start:auto; display:flex; align-items:center; gap:10px; font-size:.9rem; color:var(--muted)}
+  .group-head .gbar{width:110px; height:9px; background:var(--chip); border-radius:999px; overflow:hidden}
+  .group-head .gbar > div{height:100%; width:0; background:var(--teal); border-radius:999px; transition:width .4s ease}
+  table{width:100%; border-collapse:collapse}
+  th{font-size:.85rem; color:var(--muted); font-weight:600; text-align:start;
+    padding:10px 14px; border-bottom:1px solid var(--line)}
+  td{padding:7px 14px; border-bottom:1px solid var(--line-soft); vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tbody tr{transition:background .2s}
+  tbody tr:hover{background:rgba(69,124,138,.05)}
+  tr.is-done td{color:var(--muted)}
+  tr.is-done .stage-name{text-decoration:line-through; text-decoration-thickness:1px}
+  tr.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,60%{background:rgba(216,148,120,.35)}100%{background:transparent}}
+  .done-cell{width:64px}
+  .done-cell label{display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:10px; cursor:pointer}
+  .done-cell input{width:22px; height:22px; margin:0; accent-color:var(--teal); cursor:pointer}
+  .stage-tag{display:inline-flex; align-items:center; gap:8px}
+  .stage-tag i{width:12px;height:12px;border-radius:4px;flex:none;display:inline-block}
+  .stage-short{display:none}
+  .empty-msg{display:none; text-align:center; color:var(--muted); padding:28px 16px}
+  @media (max-width:680px){
+    th,td{padding-inline:9px}
+    td{padding-block:4px; font-size:.95rem}
+    .col-idx,.col-surah{display:none}
+    .done-cell{width:48px}
+    .done-cell label{width:36px;height:36px}
+    .date-cell{white-space:nowrap}
+    .date-cell .yr{display:none}
+    .stage-full{display:none}
+    .stage-short{display:inline}
+    .group-head .gbar{width:70px}
+  }
+
+  /* ---------- Decisions ---------- */
+  .decisions{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px}
+  @media (max-width:900px){ .decisions{grid-template-columns:1fr} }
+  .decision{padding:20px; border-top:5px solid var(--terra)}
+  .decision:nth-child(2){border-top-color:var(--peach)}
+  .decision:nth-child(3){border-top-color:var(--teal)}
+  .decision h3{margin:0 0 8px; font-size:1.08rem}
+  .decision p{margin:0 0 12px; color:var(--muted); font-size:.95rem}
+  .decision .ask{background:var(--chip); border-radius:12px; padding:12px 14px; font-size:.94rem}
+  .decision .ask b{color:var(--terra)}
+
+  .method{margin-top:36px; padding:18px 22px; color:var(--muted); font-size:.94rem}
+  .method b{color:var(--ink)}
+  footer{margin-top:28px; text-align:center; color:var(--muted); font-size:.88rem}
+
+  @media print{
+    .controls,.btn{display:none!important}
+    body{background:#fff}
+    .card{box-shadow:none}
+    section{margin-top:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="pill">أنهى الشمس · تنفيذ: خالد عبد الرحمن</span>
+      <h1>خطة تنفيذ تهجي السور <span class="accent">إلى النبأ</span></h1>
+      <p>
+        بدأ خالد من سورة الناس تنازلياً وأنهى سورة الشمس، فالمتبقي من البلد إلى النبأ ضمناً.
+        تبدأ هذه الخطة اليوم الإثنين <span class="num">14</span> ديسمبر <span class="num">2026</span>،
+        بالطريقة نفسها: جلسة يومية من <span class="num">4</span> ساعات، من الأحد إلى الخميس،
+        وكل سورة تمر بمراحلها الخمس حتى المونتاج والرفع.
+        وقُدّرت جلسات كل سورة بعدد كلماتها لا بعدد آياتها، لأن التهجي والتلوين يتبعان الكلمات.
+      </p>
+      <div class="route" aria-label="ترتيب السور">
+        <b>البلد</b><span class="arr">←</span><b>الفجر</b><span class="arr">←</span><b>الغاشية</b><span class="arr">←</span><b>الأعلى</b><span class="arr">←</span><b>الطارق</b><span class="arr">←</span><b>البروج</b><span class="arr">←</span><b>الانشقاق</b><span class="arr">←</span><b>المطففين</b><span class="arr">←</span><b>الانفطار</b><span class="arr">←</span><b>التكوير</b><span class="arr">←</span><b>عبس</b><span class="arr">←</span><b>النازعات</b><span class="arr">←</span><b>النبأ</b>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v num">13</div><div class="k">سورة، من البلد إلى النبأ</div></div>
+        <div class="stat"><div class="v num">114</div><div class="k">جلسة عمل (أحد – خميس)</div></div>
+        <div class="stat"><div class="v num">456</div><div class="k">ساعات عمل، 4 ساعات للجلسة</div></div>
+        <div class="stat"><div class="v"><span class="num">20</span> <small>مايو 2027</small></div><div class="k">الإنهاء المتوقع (الخميس) دون إجازات</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gantt -->
+  <section aria-labelledby="gantt-h">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2 id="gantt-h">مخطط جانت</h2>
+      <span class="sub">كل عمود = يوم عمل واحد، والألوان هي مراحل السورة الخمس</span>
+    </div>
+    <div class="card gantt-card">
+      <div class="legend" id="legend"></div>
+      <div class="gantt" id="gantt"></div>
+      <p class="g-note">
+        الأيام المتتالية للمرحلة نفسها مدمجة في مقطع واحد، والرقم داخل المقطع هو عدد جلساتها.
+        الخطوط الأسمك تفصل أسابيع العمل (الجمعة والسبت عطلة ولا تُحسب أعمدة).
+        المقطع المظلَّل بخطوط مائلة هو الجزء المنجز بحسب تأشيرك في جدول الجلسات.
+        وخط اليوم يقف عند بداية الخطة اليوم، ثم يتقدم مع أيام العمل.
+      </p>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section aria-labelledby="stages-h">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2 id="stages-h">المراحل الخمس لكل سورة</h2>
+      <span class="sub">بالترتيب نفسه في كل سورة، من النقل حتى الرفع</span>
+    </div>
+    <div class="stages">
+      <article class="card stage">
+        <div class="top"><span class="no" style="background:var(--s1)">1</span><h3>نقل الآيات ومطابقة الصوت</h3></div>
+        <p>نقل الآيات من برنامج التصميم إلى برنامج التحريك، وترتيبها ومطابقتها مع تسجيل التهجي والتكرارات.</p>
+        <div class="done"><b>تُعد منجزة عندما:</b> تكون كل آية في موضعها ومتزامنة مع التسجيل، دون نقص أو تكرار غير مقصود.</div>
+      </article>
+      <article class="card stage">
+        <div class="top"><span class="no" style="background:var(--s2)">2</span><h3>الفواصل والترجمة المرافقة</h3></div>
+        <p>ضبط الفواصل المرئية بين الآيات والمقاطع، وكتابة الترجمة المرافقة للتهجي وتوقيت ظهورها.</p>
+        <div class="done"><b>تُعد منجزة عندما:</b> تظهر الترجمة مع كل كلمة أو مقطع في توقيتها الصحيح، بعد مراجعتها لغوياً.</div>
+      </article>
+      <article class="card stage">
+        <div class="top"><span class="no" style="background:var(--s3)">3</span><h3>التحديد اللوني</h3></div>
+        <p>تلوين الأحرف وكلمات التهجي وفق القاعدة المعتمدة. هذه أطول مرحلة، وتأخذ الجلسات الإضافية في السور الطويلة.</p>
+        <div class="done"><b>تُعد منجزة عندما:</b> يكون كل حرف وكلمة ملوّناً كما يُنطق في التسجيل تماماً، دون مواضع منسية.</div>
+      </article>
+      <article class="card stage">
+        <div class="top"><span class="no" style="background:var(--s4);color:#4A2E22">4</span><h3>تحريك المؤشر</h3></div>
+        <p>ضبط حركة المؤشر على الكلمات والأحرف أثناء التهجي، وسرعته ووقفاته عند المقاطع.</p>
+        <div class="done"><b>تُعد منجزة عندما:</b> يتحرك المؤشر بسلاسة ويقف عند كل مقطع في وقته، دون قفز أو تأخر عن الصوت.</div>
+      </article>
+      <article class="card stage">
+        <div class="top"><span class="no" style="background:var(--s5)">5</span><h3>المونتاج والرفع</h3></div>
+        <p>التصدير والمعالجة، ومراجعة أخيرة للصوت والصورة، ثم الرفع وأرشفة ملفات المشروع.</p>
+        <div class="done"><b>تُعد منجزة عندما:</b> تُرفع النسخة النهائية المراجَعة، وتُحفظ ملفاتها مرتبة باسم السورة.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Day distribution -->
+  <section aria-labelledby="day-h">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2 id="day-h">توزيع اليوم</h2>
+      <span class="sub">الجلسة ثابتة من <span class="num">4:00</span> إلى <span class="num">8:00</span> مساءً</span>
+    </div>
+    <div class="card day-card">
+      <div class="day-strip">
+        <div class="day-seg" style="flex:15;background:var(--s1)">
+          <div class="t num">4:00 – 4:15</div>
+          <div class="d">مراجعة وفتح الملفات</div>
+        </div>
+        <div class="day-seg" style="flex:90;background:var(--s2)">
+          <div class="t num">4:15 – 5:45</div>
+          <div class="d">عمل على مرحلة اليوم — الجلسة الأولى</div>
+        </div>
+        <div class="day-seg" style="flex:90;background:var(--teal);filter:brightness(1.12)">
+          <div class="t num">5:45 – 7:15</div>
+          <div class="d">عمل على مرحلة اليوم — الجلسة الثانية، بعد استراحة قصيرة</div>
+        </div>
+        <div class="day-seg" style="flex:30;background:var(--s3)">
+          <div class="t num">7:15 – 7:45</div>
+          <div class="d">فحص الجودة مع التسجيل</div>
+        </div>
+        <div class="day-seg light" style="flex:15;background:var(--s4)">
+          <div class="t num">7:45 – 8:00</div>
+          <div class="d">نسخ وتسجيل الإنجاز</div>
+        </div>
+      </div>
+      <p class="day-note">
+        أول ربع ساعة لمراجعة ما توقف عنده أمس، وآخر ربع ساعة لحفظ نسخة احتياطية
+        وتسجيل إنجاز اليوم بصيغة ثابتة: السورة، ثم المرحلة، ثم أرقام الآيات —
+        حتى يسهل اعتماد السجل أسبوعياً ومعرفة موضع التوقف بدقة.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sessions -->
+  <section aria-labelledby="sessions-h">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2 id="sessions-h">جدول الجلسات</h2>
+      <span class="sub"><span class="num">114</span> جلسة بالتاريخ واليوم والمرحلة — أشّر على المنجز فيتحدث المخطط والتقدم معاً</span>
+    </div>
+
+    <div class="card progress-card">
+      <div class="progress-top">
+        <span class="big" id="progress-text">0 من 114 جلسة منجزة</span>
+        <span class="hint" id="progress-pct">0٪</span>
+        <span class="hint">التأشير يُحفظ في هذا المتصفح فقط، فلا يظهر لمن تُشارك معه الصفحة.</span>
+      </div>
+      <div class="pbar" role="progressbar" aria-label="نسبة تقدم الجلسات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar">
+        <div id="pbar-fill"></div>
+      </div>
+      <div class="controls">
+        <label>
+          <span class="hint" style="margin-inline-end:6px">السورة:</span>
+          <select id="filter-surah" aria-label="تصفية الجلسات بحسب السورة"></select>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="filter-remaining" />
+          إظهار المتبقي فقط
+        </label>
+        <button type="button" class="btn" id="jump-next">الانتقال إلى أول جلسة متبقية</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="reset-progress">إعادة تعيين التأشير</button>
+      </div>
+    </div>
+
+    <div id="groups"></div>
+    <p class="empty-msg" id="empty-msg">لا جلسات مطابقة لهذه التصفية — كل ما يظهر هنا منجز أو خارج السورة المختارة.</p>
+  </section>
+
+  <!-- Decisions -->
+  <section aria-labelledby="decisions-h">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2 id="decisions-h">ما يجب حسمه قبل البدء</h2>
+      <span class="sub">ثلاثة أمور قد توقف العمل أو ترحّل المواعيد إن تُركت</span>
+    </div>
+    <div class="decisions">
+      <article class="card decision">
+        <h3>تسجيلات التهجي</h3>
+        <p>
+          المرحلة الأولى في كل سورة تعتمد على تسجيل تهجيها، ولا يظهر في سجل الدوام ما يؤكد
+          تسجيل سور هذه الخطة الثلاث عشرة. غياب تسجيل أي سورة يوقف العمل عند بدايتها.
+        </p>
+        <div class="ask"><b>المطلوب:</b> التأكد من وجود تسجيل تهجي كل سورة قبل بدئها، وتسليمه لخالد قبل موعدها بأسبوع على الأقل.</div>
+      </article>
+      <article class="card decision">
+        <h3>رمضان وإجازة عيد الفطر</h3>
+        <p>
+          يقع رمضان وإجازة عيد الفطر داخل فترة الخطة، تقريباً من منتصف فبراير إلى منتصف مارس
+          <span class="num">2027</span>، أي أثناء سور الانشقاق والمطففين وبداية الانفطار. الخطة الحالية محسوبة دون أي إجازات.
+        </p>
+        <div class="ask"><b>المطلوب:</b> حسم دوام رمضان ومدة إجازة العيد من الآن؛ فإن توقف العمل رُحّلت كل المواعيد التالية بعدد أيام التوقف نفسه.</div>
+      </article>
+      <article class="card decision">
+        <h3>تثبيت الوقت واعتماد السجلات</h3>
+        <p>
+          وقت بدء الجلسة في السجل تغيّر كثيراً بين الصباح والمساء وبعد منتصف الليل،
+          وبقيت <span class="num">4</span> سجلات بانتظار الاعتماد من <span class="num">9</span> إلى <span class="num">14</span> ديسمبر.
+        </p>
+        <div class="ask"><b>المطلوب:</b> تثبيت الجلسة من <span class="num">4:00</span> إلى <span class="num">8:00</span> مساءً، واعتماد سجل كل أسبوع قبل بدء الأسبوع الذي يليه.</div>
+      </article>
+    </div>
+  </section>
+
+  <div class="card method">
+    <b>منهجية التقدير:</b>
+    قُدّرت جلسات كل سورة بعدد كلماتها لا بعدد آياتها، لأن التهجي والتلوين يتبعان الكلمات،
+    قياساً على معدل خالد الفعلي — الليل (<span class="num">71</span> كلمة) في <span class="num">6</span> جلسات،
+    والشمس (<span class="num">54</span> كلمة) في <span class="num">5</span> جلسات.
+    مجموع كلمات السور الثلاث عشرة <span class="num">1503</span> كلمة في <span class="num">114</span> جلسة.
+    النقل جلسة واحدة والمونتاج والرفع جلسة واحدة في كل سورة،
+    والفواصل والترجمة جلسة للقصيرة وجلستان لما بلغت كلماتها <span class="num">100</span> فأكثر،
+    والمؤشر جلسة أو جلستان للأطول، ويأخذ التحديد اللوني بقية الجلسات لأنه أطول مرحلة.
+    الخطة تبدأ الإثنين <span class="num">14</span> ديسمبر <span class="num">2026</span> بعد إنهاء الشمس،
+    بواقع <span class="num">4</span> ساعات من الأحد إلى الخميس ودون إجازات؛
+    فأي توقف لاحق يرحّل موعد إنهاء النبأ بعده بالمقدار نفسه.
+  </div>
+
+  <footer>خطة تنفيذ تهجي السور إلى النبأ · البلد ← النبأ · <span class="num">14</span> ديسمبر <span class="num">2026</span> – <span class="num">20</span> مايو <span class="num">2027</span></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAGES = [
+    { name:"نقل الآيات ومطابقة الصوت", short:"النقل والمطابقة", color:"var(--s1)" },
+    { name:"الفواصل والترجمة المرافقة", short:"الفواصل والترجمة", color:"var(--s2)" },
+    { name:"التحديد اللوني", short:"التلوين", color:"var(--s3)" },
+    { name:"تحريك المؤشر", short:"المؤشر", color:"var(--s4)" },
+    { name:"المونتاج والرفع", short:"المونتاج والرفع", color:"var(--s5)" }
+  ];
+
+  /* stages: sessions per stage, in order; sum = total sessions of the surah */
+  /* Estimated by word count (tahajji/colouring follow words), calibrated on
+     Al-Layl (71 words, 6 sessions) and Ash-Shams (54 words, 5 sessions).
+     Stage split: transfer 1, separators/translation 1 (2 from 100 words),
+     colouring takes the remainder, cursor 1 (2 for the longest), montage 1. */
+  var SURAHS = [
+    { name:"البلد",     verses:20, words:82,  stages:[1,1,3,1,1] },
+    { name:"الفجر",     verses:30, words:139, stages:[1,2,4,2,1] },
+    { name:"الغاشية",   verses:26, words:92,  stages:[1,1,3,1,1] },
+    { name:"الأعلى",    verses:19, words:72,  stages:[1,1,2,1,1] },
+    { name:"الطارق",    verses:17, words:61,  stages:[1,1,2,1,1] },
+    { name:"البروج",    verses:22, words:109, stages:[1,2,3,1,1] },
+    { name:"الانشقاق",  verses:25, words:108, stages:[1,2,3,1,1] },
+    { name:"المطففين",  verses:36, words:169, stages:[1,2,6,2,1] },
+    { name:"الانفطار",  verses:19, words:81,  stages:[1,1,3,1,1] },
+    { name:"التكوير",   verses:29, words:104, stages:[1,2,3,1,1] },
+    { name:"عبس",       verses:42, words:133, stages:[1,2,4,2,1] },
+    { name:"النازعات",  verses:46, words:179, stages:[1,2,7,2,1] },
+    { name:"النبأ",     verses:40, words:174, stages:[1,2,6,2,1] }
+  ];
+
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var WEEKDAYS = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var START = new Date(2026, 11, 14); /* Monday 14 Dec 2026, after finishing Ash-Shams */
+
+  function isWorkday(d){ var g = d.getDay(); return g !== 5 && g !== 6; } /* Sun–Thu */
+  function fmtDate(d){ return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+  function fmtShort(d){ return d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function sessionWord(n){ return n === 1 ? "جلسة" : (n === 2 ? "جلستان" : (n <= 10 ? "جلسات" : "جلسة")); }
+  function rangeText(a, b){
+    if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear())
+      return a.getDate() + " – " + b.getDate() + " " + MONTHS[a.getMonth()];
+    return fmtShort(a) + " – " + fmtShort(b);
+  }
+
+  /* Build the session list: one session per workday, sequential across surahs. */
+  var sessions = [];   /* {id, surahIdx, stageIdx, date, globalIdx} */
+  var cursor = new Date(START.getTime());
+  SURAHS.forEach(function(surah, si){
+    surah.startIdx = sessions.length;
+    surah.sessions = surah.stages.reduce(function(a,b){ return a+b; }, 0);
+    surah.stages.forEach(function(count, st){
+      for (var i = 0; i < count; i++){
+        while (!isWorkday(cursor)) cursor.setDate(cursor.getDate() + 1);
+        sessions.push({
+          id: "s" + sessions.length,
+          surahIdx: si, stageIdx: st,
+          date: new Date(cursor.getTime()),
+          globalIdx: sessions.length
+        });
+        cursor.setDate(cursor.getDate() + 1);
+      }
+    });
+    surah.firstDate = sessions[surah.startIdx].date;
+    surah.lastDate  = sessions[sessions.length - 1].date;
+  });
+  var TOTAL = sessions.length; /* 114 */
+
+  /* ---------- Progress state (browser only) ---------- */
+  var KEY = "bayan-tahajji-to-naba-progress-v3-words-2026-12-14"; /* word-based schedule: old checkmarks discarded */
+  var done = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (Array.isArray(saved)) saved.forEach(function(id){ done[id] = true; });
+  } catch(e){ /* storage unavailable: keep in-memory state */ }
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done))); } catch(e){}
+  }
+
+  /* ---------- Legend ---------- */
+  var legend = document.getElementById("legend");
+  STAGES.forEach(function(st){
+    var span = document.createElement("span");
+    span.innerHTML = '<i style="background:' + st.color + '"></i>' + st.short;
+    legend.appendChild(span);
+  });
+  var todayKey = document.createElement("span");
+  todayKey.className = "today-key";
+  todayKey.innerHTML = "<i></i>خط اليوم";
+  legend.appendChild(todayKey);
+  var wkndKey = document.createElement("span");
+  wkndKey.className = "wknd-key";
+  wkndKey.innerHTML = "<i></i>عطلة نهاية الأسبوع";
+  legend.appendChild(wkndKey);
+
+  /* ---------- Gantt ---------- */
+  var gantt = document.getElementById("gantt");
+
+  /* Month header, widths proportional to workdays in each month */
+  var monthCounts = [];
+  sessions.forEach(function(s){
+    var key = s.date.getFullYear() + "-" + s.date.getMonth();
+    var last = monthCounts[monthCounts.length - 1];
+    if (last && last.key === key) last.count++;
+    else monthCounts.push({ key:key, month:s.date.getMonth(), year:s.date.getFullYear(), count:1 });
+  });
+  var monthsRow = document.createElement("div");
+  monthsRow.className = "g-months";
+  monthsRow.innerHTML = "<div></div>";
+  var monthsTrack = document.createElement("div");
+  monthsTrack.className = "track";
+  monthCounts.forEach(function(m){
+    var el = document.createElement("div");
+    el.className = "m";
+    el.style.flex = m.count + " 1 0";
+    el.textContent = MONTHS[m.month] + (m.month === 11 || m.month === 0 ? " " + m.year : "");
+    monthsTrack.appendChild(el);
+  });
+  monthsRow.appendChild(monthsTrack);
+  gantt.appendChild(monthsRow);
+
+  /* Weekend separators: positions where consecutive sessions skip Fri/Sat */
+  var weekendAt = [];
+  for (var wi = 1; wi < sessions.length; wi++){
+    var diff = Math.round((sessions[wi].date - sessions[wi-1].date) / 86400000);
+    if (diff > 1) weekendAt.push(wi);
+  }
+
+  var segEls = []; /* {el, fill, surahIdx, stageIdx, ids[]} */
+  SURAHS.forEach(function(surah, si){
+    var row = document.createElement("div");
+    row.className = "g-row";
+
+    var label = document.createElement("div");
+    label.className = "g-label";
+    label.innerHTML =
+      '<div class="name">' + surah.name + "</div>" +
+      '<div class="meta num">' + surah.verses + " آية · " + surah.words + " كلمة · " + surah.sessions + " " + sessionWord(surah.sessions) + "</div>" +
+      '<div class="meta num">' + rangeText(surah.firstDate, surah.lastDate) + "</div>";
+    row.appendChild(label);
+
+    var track = document.createElement("div");
+    track.className = "g-track";
+
+    weekendAt.forEach(function(pos){
+      var w = document.createElement("div");
+      w.className = "g-wknd";
+      w.style.insetInlineStart = "calc(" + (pos / TOTAL * 100) + "% - 1px)";
+      track.appendChild(w);
+    });
+
+    var bar = document.createElement("div");
+    bar.className = "g-bar";
+    bar.style.insetInlineStart = (surah.startIdx / TOTAL * 100) + "%";
+    bar.style.width = (surah.sessions / TOTAL * 100) + "%";
+
+    var offset = surah.startIdx;
+    surah.stages.forEach(function(count, st){
+      var seg = document.createElement("div");
+      seg.className = "g-seg";
+      seg.style.flex = count + " 1 0";
+      seg.style.background = STAGES[st].color;
+      var segSessions = sessions.slice(offset, offset + count);
+      seg.title = surah.name + " — " + STAGES[st].name + ": " + count +
+        " " + sessionWord(count) + " (" +
+        rangeText(segSessions[0].date, segSessions[segSessions.length - 1].date) + ")";
+      var fill = document.createElement("div");
+      fill.className = "done-fill";
+      fill.style.width = "0%";
+      seg.appendChild(fill);
+      if (count >= 2){
+        var cnt = document.createElement("span");
+        cnt.className = "cnt num";
+        cnt.textContent = count;
+        seg.appendChild(cnt);
+      }
+      bar.appendChild(seg);
+      segEls.push({
+        fill: fill,
+        ids: segSessions.map(function(s){ return s.id; })
+      });
+      offset += count;
+    });
+
+    track.appendChild(bar);
+    row.appendChild(track);
+    gantt.appendChild(row);
+  });
+
+  /* Axis ends */
+  var axis = document.createElement("div");
+  axis.className = "g-axis";
+  axis.innerHTML = "<div></div><div class='ends'><span class='num'>" +
+    fmtDate(sessions[0].date) + "</span><span class='num'>" +
+    fmtDate(sessions[TOTAL - 1].date) + "</span></div>";
+  gantt.appendChild(axis);
+
+  /* Today line: position by workday index, clamped to the plan range */
+  var today = new Date(); today.setHours(0,0,0,0);
+  var todayPos = 0;
+  if (today > sessions[TOTAL - 1].date) todayPos = TOTAL;
+  else {
+    for (var ti = 0; ti < TOTAL; ti++){
+      if (sessions[ti].date < today) todayPos = ti + 1;
+      else break;
+    }
+  }
+  gantt.style.setProperty("--today-pos", (todayPos / TOTAL).toFixed(4));
+  var todayLine = document.createElement("div");
+  todayLine.className = "g-today";
+  todayLine.innerHTML = '<span class="tag">اليوم</span>';
+  todayLine.title = "اليوم: " + WEEKDAYS[today.getDay()] + " " + fmtDate(today);
+  gantt.appendChild(todayLine);
+
+  /* ---------- Sessions table ---------- */
+  var groupsEl = document.getElementById("groups");
+  var rowEls = {};      /* id -> tr */
+  var checkboxEls = {}; /* id -> input */
+  var groupEls = [];    /* {el, surahIdx, barFill, countEl} */
+
+  SURAHS.forEach(function(surah, si){
+    var group = document.createElement("div");
+    group.className = "card group";
+
+    var head = document.createElement("div");
+    head.className = "group-head";
+    head.innerHTML =
+      "<h3>" + surah.name + "</h3>" +
+      '<span class="meta num">' + surah.verses + " آية · " + surah.words + " كلمة · " + surah.sessions + " " + sessionWord(surah.sessions) + " · " +
+        rangeText(surah.firstDate, surah.lastDate) + " " + surah.lastDate.getFullYear() + "</span>" +
+      '<span class="gprog"><span class="gcount num">0/' + surah.sessions + '</span>' +
+      '<span class="gbar"><div></div></span></span>';
+    group.appendChild(head);
+
+    var table = document.createElement("table");
+    table.innerHTML =
+      "<thead><tr>" +
+      '<th class="done-cell">منجز</th>' +
+      '<th class="col-idx">#</th>' +
+      "<th>التاريخ</th><th>اليوم</th>" +
+      '<th class="col-surah">السورة</th>' +
+      "<th>المرحلة</th>" +
+      "</tr></thead>";
+    var tbody = document.createElement("tbody");
+
+    sessions.slice(surah.startIdx, surah.startIdx + surah.sessions).forEach(function(s){
+      var tr = document.createElement("tr");
+      tr.id = "row-" + s.id;
+      var st = STAGES[s.stageIdx];
+      tr.innerHTML =
+        '<td class="done-cell"><label><input type="checkbox" id="cb-' + s.id +
+          '" aria-label="تأشير جلسة ' + surah.name + " بتاريخ " + fmtDate(s.date) + ' كمنجزة"></label></td>' +
+        '<td class="col-idx num">' + (s.globalIdx + 1) + "</td>" +
+        '<td class="num date-cell">' + fmtShort(s.date) +
+          ' <span class="yr">' + s.date.getFullYear() + "</span></td>" +
+        "<td>" + WEEKDAYS[s.date.getDay()] + "</td>" +
+        '<td class="col-surah">' + surah.name + "</td>" +
+        '<td><span class="stage-tag"><i style="background:' + st.color + '"></i>' +
+          '<span class="stage-name"><span class="stage-full">' + st.name + "</span>" +
+          '<span class="stage-short">' + st.short + "</span></span></span></td>";
+      tbody.appendChild(tr);
+      rowEls[s.id] = tr;
+      var cb = tr.querySelector("input");
+      checkboxEls[s.id] = cb;
+      cb.checked = !!done[s.id];
+      tr.classList.toggle("is-done", cb.checked);
+      cb.addEventListener("change", function(){
+        if (cb.checked) done[s.id] = true; else delete done[s.id];
+        tr.classList.toggle("is-done", cb.checked);
+        persist();
+        refreshProgress();
+        applyFilter();
+      });
+    });
+
+    table.appendChild(tbody);
+    group.appendChild(table);
+    groupsEl.appendChild(group);
+    groupEls.push({
+      el: group, surahIdx: si,
+      barFill: head.querySelector(".gbar > div"),
+      countEl: head.querySelector(".gcount")
+    });
+  });
+
+  /* ---------- Progress ---------- */
+  var progressText = document.getElementById("progress-text");
+  var progressPct  = document.getElementById("progress-pct");
+  var pbar = document.getElementById("pbar");
+  var pbarFill = document.getElementById("pbar-fill");
+
+  function refreshProgress(){
+    var n = sessions.filter(function(s){ return done[s.id]; }).length;
+    var pct = Math.round(n / TOTAL * 100);
+    progressText.textContent = n + " من " + TOTAL + " جلسة منجزة";
+    progressPct.textContent = pct + "٪" + (n === TOTAL ? " — اكتملت الخطة حتى النبأ" : "");
+    pbarFill.style.width = pct + "%";
+    pbar.setAttribute("aria-valuenow", pct);
+
+    groupEls.forEach(function(g){
+      var surah = SURAHS[g.surahIdx];
+      var c = sessions.slice(surah.startIdx, surah.startIdx + surah.sessions)
+        .filter(function(s){ return done[s.id]; }).length;
+      g.countEl.textContent = c + "/" + surah.sessions;
+      g.barFill.style.width = (c / surah.sessions * 100) + "%";
+    });
+
+    segEls.forEach(function(seg){
+      var c = seg.ids.filter(function(id){ return done[id]; }).length;
+      seg.fill.style.width = (c / seg.ids.length * 100) + "%";
+    });
+  }
+
+  /* ---------- Filters ---------- */
+  var filterSurah = document.getElementById("filter-surah");
+  var filterRemaining = document.getElementById("filter-remaining");
+  var emptyMsg = document.getElementById("empty-msg");
+  filterSurah.innerHTML = '<option value="-1">كل السور</option>' +
+    SURAHS.map(function(s, i){ return '<option value="' + i + '">' + s.name + "</option>"; }).join("");
+
+  function applyFilter(){
+    var si = parseInt(filterSurah.value, 10);
+    var remainingOnly = filterRemaining.checked;
+    var anyVisible = false;
+    groupEls.forEach(function(g){
+      var surah = SURAHS[g.surahIdx];
+      var groupVisible = 0;
+      sessions.slice(surah.startIdx, surah.startIdx + surah.sessions).forEach(function(s){
+        var show = (si === -1 || si === g.surahIdx) && (!remainingOnly || !done[s.id]);
+        rowEls[s.id].style.display = show ? "" : "none";
+        if (show) groupVisible++;
+      });
+      g.el.style.display = groupVisible ? "" : "none";
+      if (groupVisible) anyVisible = true;
+    });
+    emptyMsg.style.display = anyVisible ? "none" : "block";
+  }
+  filterSurah.addEventListener("change", applyFilter);
+  filterRemaining.addEventListener("change", applyFilter);
+
+  /* ---------- Jump to next remaining ---------- */
+  document.getElementById("jump-next").addEventListener("click", function(){
+    var next = sessions.filter(function(s){ return !done[s.id]; })[0];
+    if (!next) return;
+    filterSurah.value = "-1";
+    filterRemaining.checked = false;
+    applyFilter();
+    var tr = rowEls[next.id];
+    tr.scrollIntoView({ behavior: "smooth", block: "center" });
+    tr.classList.remove("flash");
+    void tr.offsetWidth;
+    tr.classList.add("flash");
+    checkboxEls[next.id].focus({ preventScroll: true });
+  });
+
+  /* ---------- Reset (two-step confirm) ---------- */
+  var resetBtn = document.getElementById("reset-progress");
+  var resetArmed = false, resetTimer = null;
+  resetBtn.addEventListener("click", function(){
+    if (!resetArmed){
+      resetArmed = true;
+      resetBtn.textContent = "تأكيد إعادة التعيين؟";
+      resetBtn.classList.add("danger-confirm");
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        resetBtn.textContent = "إعادة تعيين التأشير";
+        resetBtn.classList.remove("danger-confirm");
+      }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = "إعادة تعيين التأشير";
+    resetBtn.classList.remove("danger-confirm");
+    done = {};
+    persist();
+    sessions.forEach(function(s){
+      checkboxEls[s.id].checked = false;
+      rowEls[s.id].classList.remove("is-done");
+    });
+    refreshProgress();
+    applyFilter();
+  });
+
+  refreshProgress();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
