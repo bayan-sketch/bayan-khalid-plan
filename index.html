@@ -278,7 +278,7 @@
         <div class="stat"><div class="v num">13</div><div class="k">سورة، من البلد إلى النبأ</div></div>
         <div class="stat"><div class="v num">114</div><div class="k">جلسة عمل (أحد – خميس)</div></div>
         <div class="stat"><div class="v num">456</div><div class="k">ساعات عمل، 4 ساعات للجلسة</div></div>
-        <div class="stat"><div class="v"><span class="num">20</span> <small>مايو 2027</small></div><div class="k">الإنهاء المتوقع (الخميس) دون إجازات</div></div>
+        <div class="stat"><div class="v" id="expected-end"><span class="num">20</span> <small>مايو 2027</small></div><div class="k" id="expected-end-note">الإنهاء المتوقع (الخميس) حسب الإنجاز، دون إجازات</div></div>
       </div>
     </div>
   </header>
@@ -777,6 +777,28 @@
     gantt.style.setProperty("--progress-pos", (n / TOTAL).toFixed(4));
     progressLine.querySelector(".tag").textContent = "الإنجاز " + n;
     progressLine.title = "الإنجاز: " + n + " من " + TOTAL + " جلسة (" + pct + "٪)";
+
+    /* Expected finish: shift the planned end by the gap between done and planned-to-date, in workdays */
+    var expectedEndEl = document.getElementById("expected-end");
+    var expectedNoteEl = document.getElementById("expected-end-note");
+    if (n >= TOTAL){
+      expectedEndEl.innerHTML = "اكتملت";
+      expectedNoteEl.textContent = "الإنهاء المتوقع: أُنجزت الجلسات كلها";
+    } else {
+      var variance = n - todayPos; /* + ahead of plan, - behind */
+      var endDate = new Date(sessions[TOTAL - 1].date);
+      var shift = -variance;
+      while (shift !== 0){
+        endDate.setDate(endDate.getDate() + (shift > 0 ? 1 : -1));
+        if (endDate.getDay() !== 5 && endDate.getDay() !== 6) shift += (shift > 0 ? -1 : 1);
+      }
+      expectedEndEl.innerHTML = '<span class="num">' + endDate.getDate() + '</span> <small>' +
+        MONTHS[endDate.getMonth()] + ' ' + endDate.getFullYear() + '</small>';
+      expectedNoteEl.textContent = "الإنهاء المتوقع (" + WEEKDAYS[endDate.getDay()] + ") حسب الإنجاز، دون إجازات" +
+        (variance > 0 ? " · متقدم " + variance + " " + sessionWord(variance) + " على الخطة"
+         : variance < 0 ? " · متأخر " + (-variance) + " " + sessionWord(-variance) + " عن الخطة"
+         : " · على الخطة تماماً");
+    }
 
     groupEls.forEach(function(g){
       var surah = SURAHS[g.surahIdx];
