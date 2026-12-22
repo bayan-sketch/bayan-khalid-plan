@@ -541,6 +541,9 @@
     var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
     if (Array.isArray(saved)) saved.forEach(function(id){ done[id] = true; });
   } catch(e){ /* storage unavailable: keep in-memory state */ }
+  /* Baseline confirmed done (first 6 sessions, through 21 Dec 2026): shown to every visitor */
+  var BASELINE_DONE = 6;
+  sessions.slice(0, BASELINE_DONE).forEach(function(s){ done[s.id] = true; });
   function persist(){
     try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done))); } catch(e){}
   }
@@ -741,6 +744,7 @@
       var cb = tr.querySelector("input");
       checkboxEls[s.id] = cb;
       cb.checked = !!done[s.id];
+      if (s.globalIdx < BASELINE_DONE){ cb.disabled = true; cb.title = "منجزة ومثبّتة في الصفحة"; }
       tr.classList.toggle("is-done", cb.checked);
       cb.addEventListener("change", function(){
         if (cb.checked) done[s.id] = true; else delete done[s.id];
@@ -876,10 +880,11 @@
     resetBtn.textContent = "إعادة تعيين التأشير";
     resetBtn.classList.remove("danger-confirm");
     done = {};
+    sessions.slice(0, BASELINE_DONE).forEach(function(s){ done[s.id] = true; });
     persist();
     sessions.forEach(function(s){
-      checkboxEls[s.id].checked = false;
-      rowEls[s.id].classList.remove("is-done");
+      checkboxEls[s.id].checked = !!done[s.id];
+      rowEls[s.id].classList.toggle("is-done", !!done[s.id]);
     });
     refreshProgress();
     applyFilter();
