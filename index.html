@@ -87,6 +87,7 @@
   .legend span{display:inline-flex; align-items:center; gap:7px}
   .legend i{width:22px; height:12px; border-radius:6px; display:inline-block; flex:none}
   .legend .today-key i{width:3px; height:16px; border-radius:2px; background:#D33A2C}
+  .legend .progress-key i{width:3px; height:16px; border-radius:2px; background:#1E8E5A}
   .legend .wknd-key i{width:3px; height:16px; border-radius:2px; background:var(--muted); opacity:.55}
   .gantt{--label-w:212px; --gap:14px; position:relative; padding-top:30px}
   .g-months{display:grid; grid-template-columns:var(--label-w) 1fr; gap:var(--gap); margin-bottom:8px}
@@ -121,6 +122,12 @@
     inset-inline-start:calc(var(--label-w) + var(--gap) + (100% - var(--label-w) - var(--gap)) * var(--today-pos,0))}
   .g-today .tag{position:absolute; top:-24px; inset-inline-start:50%; transform:translateX(50%);
     background:#D33A2C; color:#fff; font-size:.72rem; font-weight:700; line-height:1.5;
+    padding:1px 9px; border-radius:999px; white-space:nowrap}
+  .g-progress{position:absolute; top:26px; bottom:0; width:3px; margin-inline-start:-1px; background:#1E8E5A;
+    border-radius:2px; z-index:3; pointer-events:none; transition:inset-inline-start .35s ease;
+    inset-inline-start:calc(var(--label-w) + var(--gap) + (100% - var(--label-w) - var(--gap)) * var(--progress-pos,0))}
+  .g-progress .tag{position:absolute; bottom:2px; inset-inline-start:50%; transform:translateX(50%);
+    background:#1E8E5A; color:#fff; font-size:.72rem; font-weight:700; line-height:1.5;
     padding:1px 9px; border-radius:999px; white-space:nowrap}
   .g-axis{display:grid; grid-template-columns:var(--label-w) 1fr; gap:var(--gap); margin-top:8px}
   .g-axis .ends{display:flex; justify-content:space-between; color:var(--muted); font-size:.82rem}
@@ -290,7 +297,7 @@
         الأيام المتتالية للمرحلة نفسها مدمجة في مقطع واحد، والرقم داخل المقطع هو عدد جلساتها.
         الخطوط الأسمك تفصل أسابيع العمل (الجمعة والسبت عطلة ولا تُحسب أعمدة).
         المقطع المظلَّل بخطوط مائلة هو الجزء المنجز بحسب تأشيرك في جدول الجلسات.
-        وخط اليوم يقف عند بداية الخطة اليوم، ثم يتقدم مع أيام العمل.
+        وخط اليوم الأحمر يتقدم مع أيام العمل، وخط الإنجاز الأخضر يتقدم بحسب عدد الجلسات المؤشَّرة منجزة في جدول الجلسات، فمقارنتهما تُظهر التقدّم على الخطة أو التأخر عنها.
       </p>
     </div>
   </section>
@@ -549,6 +556,10 @@
   todayKey.className = "today-key";
   todayKey.innerHTML = "<i></i>خط اليوم";
   legend.appendChild(todayKey);
+  var progressKey = document.createElement("span");
+  progressKey.className = "progress-key";
+  progressKey.innerHTML = "<i></i>خط الإنجاز";
+  legend.appendChild(progressKey);
   var wkndKey = document.createElement("span");
   wkndKey.className = "wknd-key";
   wkndKey.innerHTML = "<i></i>عطلة نهاية الأسبوع";
@@ -673,6 +684,12 @@
   todayLine.title = "اليوم: " + WEEKDAYS[today.getDay()] + " " + fmtDate(today);
   gantt.appendChild(todayLine);
 
+  /* Progress line: position by number of completed sessions, updated in refreshProgress */
+  var progressLine = document.createElement("div");
+  progressLine.className = "g-progress";
+  progressLine.innerHTML = '<span class="tag">الإنجاز</span>';
+  gantt.appendChild(progressLine);
+
   /* ---------- Sessions table ---------- */
   var groupsEl = document.getElementById("groups");
   var rowEls = {};      /* id -> tr */
@@ -757,6 +774,9 @@
     progressPct.textContent = pct + "٪" + (n === TOTAL ? " — اكتملت الخطة حتى النبأ" : "");
     pbarFill.style.width = pct + "%";
     pbar.setAttribute("aria-valuenow", pct);
+    gantt.style.setProperty("--progress-pos", (n / TOTAL).toFixed(4));
+    progressLine.querySelector(".tag").textContent = "الإنجاز " + n;
+    progressLine.title = "الإنجاز: " + n + " من " + TOTAL + " جلسة (" + pct + "٪)";
 
     groupEls.forEach(function(g){
       var surah = SURAHS[g.surahIdx];
