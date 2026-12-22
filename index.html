@@ -117,14 +117,13 @@
     transition:width .35s ease}
   .g-seg .cnt{position:relative; z-index:1; text-shadow:0 1px 2px rgba(0,0,0,.35)}
   .g-wknd{position:absolute; top:0; bottom:0; width:2px; background:var(--muted); opacity:.28; pointer-events:none}
-  .g-today{position:absolute; top:26px; bottom:0; width:11px; margin-inline-start:-5px;
-    background:linear-gradient(to left, rgba(211,58,44,.30) 0 4px, #D33A2C 4px 7px, rgba(211,58,44,.30) 7px 11px);
-    border-radius:2px; z-index:2; pointer-events:none;
+  .g-today{position:absolute; top:26px; bottom:0; width:3px; margin-inline-start:5px; background:#D33A2C;
+    border-radius:2px; z-index:3; pointer-events:none;
     inset-inline-start:calc(var(--label-w) + var(--gap) + (100% - var(--label-w) - var(--gap)) * var(--today-pos,0))}
   .g-today .tag{position:absolute; top:-24px; inset-inline-start:50%; transform:translateX(50%);
     background:#D33A2C; color:#fff; font-size:.72rem; font-weight:700; line-height:1.5;
     padding:1px 9px; border-radius:999px; white-space:nowrap}
-  .g-progress{position:absolute; top:26px; bottom:0; width:3px; margin-inline-start:-1px; background:#1E8E5A;
+  .g-progress{position:absolute; top:26px; bottom:0; width:3px; margin-inline-start:-7px; background:#1E8E5A;
     border-radius:2px; z-index:3; pointer-events:none; transition:inset-inline-start .35s ease;
     inset-inline-start:calc(var(--label-w) + var(--gap) + (100% - var(--label-w) - var(--gap)) * var(--progress-pos,0))}
   .g-progress .tag{position:absolute; bottom:2px; inset-inline-start:50%; transform:translateX(50%);
